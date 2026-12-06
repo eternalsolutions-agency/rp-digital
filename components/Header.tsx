@@ -48,8 +48,22 @@ export default function Header() {
     <>
       <header className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${scrolled ? "border-b border-white/10 bg-black/70 backdrop-blur-2xl shadow-2xl" : "bg-black/35 backdrop-blur-sm"}`}>
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
-          <Link href="/" aria-label="RP Digital - Home">
-            <Image src="/images/logo.png" alt="RP Digital" width={170} height={55} priority />
+          <Link href="/" aria-label="RP Digital - Home" className="relative flex h-16 w-[112px] shrink-0 items-center justify-start overflow-hidden sm:w-[140px]">
+            <Image src="/images/logo.png" alt="RP Digital" width={1536} height={1024} priority className="block h-auto max-h-14 w-auto max-w-full object-contain mix-blend-screen" style={{ filter: "url(#rpLogoKnockout)" }} />
+            <svg aria-hidden="true" width="0" height="0" className="absolute pointer-events-none">
+              <defs>
+                <filter id="rpLogoKnockout" colorInterpolationFilters="sRGB">
+                  <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="redChannel" />
+                  <feColorMatrix in="SourceGraphic" type="matrix" values="0 1 0 0 0  0 1 0 0 0  0 1 0 0 0  0 0 0 0 1" result="greenChannel" />
+                  <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 0 0 1" result="blueChannel" />
+                  <feBlend in="redChannel" in2="greenChannel" mode="lighten" result="rg" />
+                  <feBlend in="rg" in2="blueChannel" mode="lighten" result="rgbMax" />
+                  <feColorMatrix in="rgbMax" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="mask" />
+                  <feComponentTransfer in="mask" result="cleanMask"><feFuncA type="linear" slope={8} intercept={-0.18} /></feComponentTransfer>
+                  <feComposite in="SourceGraphic" in2="cleanMask" operator="in" />
+                </filter>
+              </defs>
+            </svg>
           </Link>
           <nav className="hidden items-center gap-5 md:flex">
             {links.map((link) => <Link key={link.href} href={link.href} className="relative text-sm font-medium text-zinc-300 transition after:absolute after:-bottom-2 after:left-0 after:h-px after:w-0 after:bg-red-500 after:transition-all hover:text-white hover:after:w-full">{link.name}</Link>)}
