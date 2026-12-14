@@ -1,6 +1,6 @@
 "use client";
 
-import { Phone, Globe } from "lucide-react";
+import { Phone, Globe, Mail } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 
 function LinkedinIcon() {
@@ -50,6 +50,10 @@ export default function Footer() {
                 <Phone size={18} className="text-red-500" />
                 377 599 4493
               </p>
+              <a href="mailto:info@rpdigital.it" className="flex items-center gap-3 break-all transition hover:text-white">
+                <Mail size={18} className="shrink-0 text-red-500" />
+                info@rpdigital.it
+              </a>
               <p className="flex items-center gap-3">
                 <Globe size={18} className="text-red-500" />
                 www.rpdigital.it
