@@ -2,7 +2,7 @@
 
 import { FormEvent, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Phone, Globe, MessageCircle, Send, CheckCircle2 } from "lucide-react";
+import { Phone, Globe, Mail, MessageCircle, Send, CheckCircle2 } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import PageAura from "./PageAura";
 
@@ -131,11 +131,16 @@ export default function Contact() {
           <p className="mt-6 text-lg leading-8 text-zinc-400">{t.intro}</p>
         </motion.div>
 
-        <div className="mt-20 grid items-stretch gap-8 md:grid-cols-2">
+        <div className="mt-20 grid items-stretch gap-8 md:grid-cols-3">
           <div className="wow-card equal-card glass-panel rounded-[32px] p-8 text-center transition hover:-translate-y-2">
             <Phone className="premium-icon mx-auto mb-6 rounded-xl p-2 text-red-500" size={34} />
             <h3 className="text-xl font-bold text-white">{t.phone}</h3>
             <p className="mt-4 text-zinc-400">377 599 4493</p>
+          </div>
+          <div className="wow-card equal-card glass-panel rounded-[32px] p-8 text-center transition hover:-translate-y-2">
+            <Mail className="premium-icon mx-auto mb-6 rounded-xl p-2 text-red-500" size={34} />
+            <h3 className="text-xl font-bold text-white">{t.email}</h3>
+            <a href="mailto:info@rpdigital.it" className="mt-4 inline-block break-all text-zinc-400 transition hover:text-white">info@rpdigital.it</a>
           </div>
           <div className="wow-card equal-card glass-panel rounded-[32px] p-8 text-center transition hover:-translate-y-2">
             <Globe className="premium-icon mx-auto mb-6 rounded-xl p-2 text-red-500" size={34} />
