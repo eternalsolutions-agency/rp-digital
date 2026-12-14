@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
-const DESTINATION_EMAIL = "riccardo.pellegrino82@gmail.com";
+const DESTINATION_EMAIL = "info@rpdigital.it";
 
 type ContactPayload = {
   name?: string;
