@@ -23,7 +23,7 @@ const copy = {
     service: "Servizio di interesse",
     choose: "Seleziona un servizio",
     message: "Messaggio",
-    privacy: "Acconsento al trattamento dei dati inviati esclusivamente per essere ricontattato in merito alla mia richiesta.",
+    privacy: "Dichiaro di aver letto l’informativa sul trattamento dei dati personali.",
     submit: "Invia richiesta",
     sending: "Invio in corso...",
     success: "Richiesta inviata! Ti ricontatterò al più presto.",
@@ -46,7 +46,7 @@ const copy = {
     service: "Service of interest",
     choose: "Select a service",
     message: "Message",
-    privacy: "I consent to the processing of the submitted data solely to be contacted regarding my request.",
+    privacy: "I acknowledge that I have read the privacy notice.",
     submit: "Send request",
     sending: "Sending...",
     success: "Request sent! I will get back to you as soon as possible.",
@@ -69,7 +69,7 @@ const copy = {
     service: "Servicio de interés",
     choose: "Selecciona un servicio",
     message: "Mensaje",
-    privacy: "Acepto el tratamiento de los datos enviados exclusivamente para ser contactado en relación con mi solicitud.",
+    privacy: "Confirmo que he leído el aviso de privacidad.",
     submit: "Enviar solicitud",
     sending: "Enviando...",
     success: "¡Solicitud enviada! Me pondré en contacto contigo lo antes posible.",
@@ -165,22 +165,22 @@ export default function Contact() {
           </div>
 
           <form onSubmit={submitForm} className="grid gap-5 md:grid-cols-2">
-            <input className={fieldClass} name="name" placeholder={t.name} required maxLength={120} />
-            <input className={fieldClass} name="email" type="email" placeholder={t.email} required maxLength={180} />
-            <input className={fieldClass} name="phone" type="tel" placeholder={t.telephone} required maxLength={80} />
-            <input className={fieldClass} name="company" placeholder={t.company} maxLength={160} />
-            <select className={`${fieldClass} md:col-span-2`} name="service" required defaultValue="">
+            <input className={fieldClass} name="name" aria-label={t.name} autoComplete="name" placeholder={t.name} required maxLength={120} />
+            <input className={fieldClass} name="email" aria-label={t.email} autoComplete="email" type="email" placeholder={t.email} required maxLength={180} />
+            <input className={fieldClass} name="phone" aria-label={t.telephone} autoComplete="tel" type="tel" placeholder={t.telephone} required maxLength={80} />
+            <input className={fieldClass} name="company" aria-label={t.company} autoComplete="organization" placeholder={t.company} maxLength={160} />
+            <select className={`${fieldClass} md:col-span-2`} name="service" aria-label={t.service} required defaultValue="">
               <option value="" disabled className="bg-zinc-950">{t.choose}</option>
               {t.services.map((service) => <option key={service} value={service} className="bg-zinc-950">{service}</option>)}
             </select>
-            <textarea className={`${fieldClass} min-h-36 resize-y md:col-span-2`} name="message" placeholder={t.message} required maxLength={4000} />
+            <textarea className={`${fieldClass} min-h-36 resize-y md:col-span-2`} name="message" aria-label={t.message} placeholder={t.message} required maxLength={4000} />
             <label className="flex items-start gap-3 text-sm leading-6 text-zinc-400 md:col-span-2">
               <input type="checkbox" required className="mt-1 h-4 w-4 accent-red-600" />
-              <span>{t.privacy}</span>
+              <span>{t.privacy} <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="underline text-red-400">Privacy Policy</a></span>
             </label>
 
-            {status === "success" && <div className="flex items-center gap-2 rounded-2xl border border-green-500/20 bg-green-500/10 p-4 text-sm text-green-300 md:col-span-2"><CheckCircle2 size={18} />{t.success}</div>}
-            {status === "error" && <div className="rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-300 md:col-span-2">{t.error}</div>}
+            {status === "success" && <div role="status" className="flex items-center gap-2 rounded-2xl border border-green-500/20 bg-green-500/10 p-4 text-sm text-green-300 md:col-span-2"><CheckCircle2 size={18} />{t.success}</div>}
+            {status === "error" && <div role="alert" className="rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-300 md:col-span-2">{t.error}</div>}
 
             <button disabled={sending} type="submit" className="flex items-center justify-center gap-2 rounded-full bg-red-600 px-8 py-4 font-semibold text-white transition hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-60 md:col-span-2">
               <Send size={18} />{sending ? t.sending : t.submit}
@@ -191,3 +191,4 @@ export default function Contact() {
     </section>
   );
 }
+
