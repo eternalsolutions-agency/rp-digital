@@ -98,8 +98,8 @@ export default function Footer() {
             <h4 className="mb-5 text-lg font-bold text-white">{t.info}</h4>
             <div className="space-y-4 text-zinc-400">
               <p>P. IVA 01242270575</p>
-              <a href="#" className="block transition hover:text-white">Privacy Policy</a>
-              <a href="#" className="block transition hover:text-white">Cookie Policy</a>
+              <a href="/privacy-policy" className="block transition hover:text-white">Privacy Policy</a>
+              <a href="/cookie-policy" className="block transition hover:text-white">Cookie Policy</a>
             </div>
           </div>
         </div>
@@ -113,3 +113,4 @@ export default function Footer() {
     </footer>
   );
 }
+
