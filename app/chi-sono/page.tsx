@@ -35,7 +35,7 @@ export default function ChiSonoPage() {
   return (
     <>
       <Header />
-      <main className="pt-20">
+      <main>
         <About />
         <AuthorBook />
         <script

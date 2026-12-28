@@ -1,0 +1,13 @@
+# RP Digital
+> Studio digitale di Riccardo Pellegrino: sviluppo web, applicazioni, social media, intelligenza artificiale, SEO e advertising per aziende e professionisti.
+
+## Pagine
+- [Home](https://rpdigital.it/): presentazione e metodo.
+- [Chi sono](https://rpdigital.it/chi-sono): profilo professionale e libro COESISTERE.
+- [Servizi](https://rpdigital.it/servizi): siti web, social media, AI e automazioni, app, SEO e advertising.
+- [Portfolio](https://rpdigital.it/portfolio): siti web e applicazioni realizzati.
+- [Partner](https://rpdigital.it/partner): collaborazioni professionali e Progetto Libri Liberi.
+- [Contatti](https://rpdigital.it/contatti): richieste e informazioni.
+- [ChatGPT Ads](https://rpdigital.it/chatgpt-ads): servizio indipendente di gestione pubblicitaria.
+- [Privacy Policy](https://rpdigital.it/privacy-policy)
+- [Cookie Policy](https://rpdigital.it/cookie-policy)

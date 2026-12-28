@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function CookiePolicy() {
   return (
-    <><Header/><main className="mx-auto max-w-4xl px-6 pb-24 pt-36 text-zinc-300">
+    <><Header/><main className="legal-page mx-auto max-w-4xl px-6 pb-24 pt-20 text-zinc-300">
       <h1 className="mb-8 text-4xl font-black text-white md:text-5xl">Cookie Policy</h1>
       <p className="mb-8 text-sm">Ultimo aggiornamento: 22 dicembre 2026.</p>
       <div className="space-y-7 leading-7">

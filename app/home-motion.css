@@ -1,0 +1,101 @@
+/* RP Digital home — luminosity, real CSS perspective and progressively enhanced motion.
+   Imported by the home route; deliberately scoped to .home-page. */
+/* Clip decoration without turning the hero into a nested scroll container. */
+.home-page .multi-hero{overflow:clip}
+.home-page .multi-hero .hero-motion{
+ /* Fixed photograph: no mouse movement, zoom, drift or scroll parallax. */
+ transform:scale(1.02);
+ animation:none;
+ transition:none;
+ will-change:auto;
+}
+.home-page .multi-hero .hero-light{animation:none;opacity:.7}
+.home-page .hero-light-trails{
+ position:absolute;display:block;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+ mask-image:linear-gradient(90deg,transparent 22%,#0002 37%,#000b 53%,#000 69%);
+ -webkit-mask-image:linear-gradient(90deg,transparent 22%,#0002 37%,#000b 53%,#000 69%);
+}
+.home-page .hero-inner{z-index:1;pointer-events:none}
+.home-page .hero-content,.home-page .hero-scroll{pointer-events:auto}
+.home-page .hero-motion-control{
+ position:absolute;z-index:3;bottom:25px;left:max(56px,calc((100% - 1320px)/2));
+ display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:7px 12px;border-radius:999px;
+ background:#0b0b0ecf;border:1px solid #ffffff36;color:#d6d2d5;
+ font-size:.71rem;font-weight:500;line-height:1;backdrop-filter:blur(8px);transition:border-color .2s,background .2s;
+}
+.home-page .hero-motion-control:hover{border-color:#f45c6e;color:white;background:#21141a}
+.home-page .hero-motion-control svg{color:#ff6677;flex-shrink:0}
+.home-page .hero-band{position:relative;overflow:hidden}
+.home-page .hero-band::after{
+ content:"";position:absolute;bottom:0;height:1px;left:-42%;width:42%;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#e22136,#ff9da7,transparent);
+ box-shadow:0 0 11px #ff1b39;animation:rp-band-scan 6s linear infinite;
+}
+@keyframes rp-band-scan{to{transform:translateX(342%)}}
+.home-page .method{
+ background:radial-gradient(ellipse at 87% 14%,#3e1019aa,transparent 31%),linear-gradient(170deg,#121216,#0b0b0e 70%);
+ overflow:hidden;
+}
+.home-page .method-heading-scene{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,25vw,340px);align-items:center;gap:45px;margin-bottom:44px}
+.home-page .method-heading-scene .page-heading{margin-bottom:0}
+.home-page .method-video{
+ width:100%;height:265px;display:grid;place-items:center;overflow:hidden;
+ position:relative;border-radius:12px;isolation:isolate;
+ background:#0d0b10 url('/images/restyling/ai-method-poster.webp') center 55%/cover no-repeat;
+ border:1px solid #ff536225;box-shadow:0 12px 40px #0202056b,0 0 35px #e2213615;
+}
+.home-page .method-video video{display:block;position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;object-position:center 55%;pointer-events:none}
+.home-page .method-video::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 25px #07060838}
+.home-page .method-grid{position:relative;perspective:1300px}
+.home-page .method-grid .studio-tile:nth-child(2){--delay:85ms}.home-page .method-grid .studio-tile:nth-child(3){--delay:170ms}.home-page .method-grid .studio-tile:nth-child(4){--delay:255ms}
+.home-page .ways{perspective:1500px}
+.home-page .ways .way:nth-child(2){--delay:110ms}
+.home-page .method-grid .tile-icon{
+ background:linear-gradient(145deg,#8f1b35b0,#2b111b 55%,#140d13);
+ border-color:#ff708050;box-shadow:0 8px 0 -4px #5c0e21,0 10px 24px #0006,inset 0 1px 0 #ffabb247;
+}
+.home-page .method-grid .studio-tile,.home-page .ways .way{transform-origin:50% 50%}
+.home-page .ways .way::before{
+ content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+ background:radial-gradient(ellipse at var(--shine-x,50%) var(--shine-y,50%),#ff759719,transparent 55%);
+ opacity:0;transition:opacity .25s;
+}
+.home-page .ways .way.tilt-active::before{opacity:1}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .js-effects .home-page .method-grid .studio-tile.in-view.tilt-active,
+ .js-effects .home-page .ways .way.in-view.tilt-active{
+  transform:perspective(950px) translateY(var(--tilt-hover,0px)) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  transition:transform .17s ease-out,border-color .2s,box-shadow .3s;
+  transition-delay:0ms;
+  border-color:#f54a5d88;box-shadow:0 20px 46px #0007,0 1px 20px #ef2e4810;
+ }
+}
+.home-page[data-motion="paused"] .hero-motion,
+.home-page[data-motion="paused"] .hero-light,
+.home-page[data-motion="paused"] .hero-scroll,
+.home-page[data-motion="paused"] .hero-band::after{animation-play-state:paused!important}
+.home-page[data-motion="paused"] .reveal{opacity:1!important;transform:none!important;transition:none!important}
+.home-page[data-motion="paused"] .way-art,.home-page[data-motion="paused"] .button{transition:none}
+.home-page[data-motion="paused"] .way:hover .way-art{transform:none}
+.home-page[data-motion="paused"] .list-way:hover .logo-wall{transform:rotate(-5deg) scale(1.1)}
+.home-page[data-motion="paused"] .button:hover{transform:none}
+@media(max-width:1000px){
+ .home-page .method-heading-scene{grid-template-columns:minmax(0,1fr) 230px;gap:15px}
+ .home-page .method-video{height:205px}
+ .home-page .hero-motion-control{left:32px}
+}
+@media(max-width:720px){
+ .home-page .hero-light-trails{mask-image:linear-gradient(105deg,transparent 15%,#0004 35%,#000b 61%,#000 100%);opacity:.85}
+ .home-page .hero-motion-control{left:19px;bottom:18px}
+ .home-page .method-heading-scene{grid-template-columns:1fr;gap:12px;margin-bottom:25px}
+ .home-page .method-video{height:220px;max-width:290px;width:100%;justify-self:center}
+ .home-page .method-grid .studio-tile{--delay:0ms!important}
+ .home-page .ways .way{--delay:0ms!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .home-page .hero-motion-control{display:none}
+ .home-page .hero-motion{animation:none!important;transform:none!important}
+ .home-page .hero-band::after{animation:none!important}
+ .home-page .hero-band::after{display:none}
+ .home-page .method-grid .studio-tile,.home-page .ways .way{transform:none!important}
+}
