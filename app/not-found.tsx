@@ -13,7 +13,7 @@ const copy = {
 export default function NotFound() {
   const { language } = useLanguage();
   const t = copy[language];
-  return <><Header/><main id="main-content" className="section error-page">
+  return <><Header/><main id="main-content" tabIndex={-1} className="section error-page">
     <div className="shell">
       <div className="error-code" aria-hidden="true">404</div>
       <div className="page-heading"><h1>{t.title}</h1><p>{t.text}</p></div>
