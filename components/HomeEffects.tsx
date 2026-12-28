@@ -28,9 +28,7 @@ export default function HomeEffects(){
    home?.addEventListener("rp-motion-change",reset);reduced.addEventListener("change",reset);
    return()=>{reset();card.removeEventListener("pointermove",move);card.removeEventListener("pointerleave",reset);card.removeEventListener("pointercancel",reset);home?.removeEventListener("rp-motion-change",reset);reduced.removeEventListener("change",reset)}
   });
-  const scene=home.querySelector<HTMLElement>(".method-orbit");
-  const observer=new IntersectionObserver(([entry])=>{scene?.classList.toggle("orbit-visible",entry.isIntersecting)},{threshold:.02});if(scene)observer.observe(scene);
-  return()=>{cleanups.forEach(fn=>fn());observer.disconnect()};
+  return()=>{cleanups.forEach(fn=>fn())};
  },[]);
  return null;
 }
