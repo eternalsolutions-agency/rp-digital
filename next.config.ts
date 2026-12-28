@@ -16,9 +16,26 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" },
-          // Report-only during integration: inspect real console violations before enforcement.
-          { key: "Content-Security-Policy-Report-Only", value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src https://rp-digital-world.onrender.com https://*.cittacoupon.it https://www.facileprenotare.cloud; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'" },
+          // Enforce the tested origin restrictions. Inline Next.js bootstrap
+          // scripts and component styles still require unsafe-inline; a nonce
+          // migration would change static rendering and must be planned separately.
+          { key: "Content-Security-Policy", value: [
+            "default-src 'self'",
+            "script-src 'self' 'unsafe-inline'",
+            "script-src-attr 'none'",
+            "style-src 'self' 'unsafe-inline'",
+            "img-src 'self' data: blob:",
+            "font-src 'self' data:",
+            "connect-src 'self'",
+            "media-src 'self' blob:",
+            "worker-src 'self' blob:",
+            "frame-src https://rp-digital-world.onrender.com https://*.cittacoupon.it https://www.facileprenotare.cloud",
+            "object-src 'none'",
+            "base-uri 'self'",
+            "form-action 'self'",
+            "frame-ancestors 'self'",
+            "upgrade-insecure-requests",
+          ].join("; ") },
         ],
       },
     ];

@@ -1,21 +1,12 @@
-import { NextResponse } from "next/server";
+import { clientIdentifier, consumeLimit, isSameOrigin, readJson, RequestBodyError, validateContactPayload } from "@/lib/contact-security";
 
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
 const DESTINATION_EMAIL = "info@rpdigital.it";
-
-type ContactPayload = {
-  name?: string;
-  email?: string;
-  phone?: string;
-  company?: string;
-  service?: string;
-  message?: string;
-  source?: string;
-  path?: string[];
-};
-
-const clean = (value: unknown, max = 2000) =>
-  typeof value === "string" ? value.trim().slice(0, max) : "";
+const response = (status: number, error: string, retryAfter?: number) =>
+  Response.json({ ok: false, error }, {
+    status,
+    headers: { "Cache-Control": "no-store", ...(retryAfter ? { "Retry-After": String(retryAfter) } : {}) },
+  });
 
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (char) => ({
@@ -27,80 +18,53 @@ const escapeHtml = (value: string) =>
   })[char] || char);
 
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) return response(403, "Request origin not allowed");
+  const contentType = request.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
+  if (contentType !== "application/json") return response(415, "Unsupported request format");
+  const ip = clientIdentifier(request);
+  const attempt = consumeLimit("ip", ip, ip === "unavailable" ? 40 : 20);
+  if (!attempt.allowed) return response(429, "Too many requests", attempt.retryAfter);
+
   try {
-    const apiKey = process.env.RESEND_API_KEY;
-    if (!apiKey) {
-      return NextResponse.json({ ok: false, error: "Email service not configured" }, { status: 500 });
-    }
+    const payload = await readJson(request);
+    const contact = validateContactPayload(payload);
+    if (!contact) return response(400, "Invalid contact request");
 
-    const body = (await request.json()) as ContactPayload;
-    const name = clean(body.name, 120);
-    const email = clean(body.email, 180);
-    const phone = clean(body.phone, 80);
-    const company = clean(body.company, 160);
-    const service = clean(body.service, 180);
-    const message = clean(body.message, 4000);
-    const source = clean(body.source, 100) || "Sito RP Digital";
-    const path = Array.isArray(body.path)
-      ? body.path.map((item) => clean(item, 180)).filter(Boolean).slice(0, 10)
-      : [];
+    const emailAttempt = consumeLimit("email", contact.email.toLowerCase(), 3);
+    if (!emailAttempt.allowed) return response(429, "Too many requests", emailAttempt.retryAfter);
+    const apiKey = process.env.RESEND_API_KEY?.trim();
+    if (!apiKey) return response(503, "Email service unavailable");
 
-    if (!name || !email || !phone) {
-      return NextResponse.json(
-        { ok: false, error: "Nome, email e telefono sono obbligatori" },
-        { status: 400 }
-      );
-    }
-
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    if (!emailOk) {
-      return NextResponse.json({ ok: false, error: "Email non valida" }, { status: 400 });
-    }
-
+    const { name, email, phone, company, service, message, source, path } = contact;
     const rows = [
-      ["Nome", name],
-      ["Email", email],
-      ["Telefono", phone],
-      ["Azienda", company],
-      ["Servizio", service],
-      ["Provenienza", source],
-      ["Percorso RIA", path.join(" → ")],
+      ["Nome", name], ["Email", email], ["Telefono", phone], ["Azienda", company],
+      ["Servizio", service], ["Provenienza", source], ["Percorso RIA", path.join(" → ")],
       ["Messaggio", message],
     ].filter(([, value]) => value);
-
-    const htmlRows = rows
-      .map(
-        ([label, value]) =>
-          `<tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:700;vertical-align:top">${escapeHtml(label)}</td><td style="padding:8px 12px;border-bottom:1px solid #eee">${escapeHtml(value).replace(/\n/g, "<br>")}</td></tr>`
-      )
-      .join("");
-
-    const subjectService = service || (path.length ? path[path.length - 1] : "Nuovo contatto");
-
+    const htmlRows = rows.map(([label, value]) =>
+      `<tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:700;vertical-align:top">${escapeHtml(label)}</td><td style="padding:8px 12px;border-bottom:1px solid #eee">${escapeHtml(value).replace(/\n/g, "<br>")}</td></tr>`
+    ).join("");
     const resendResponse = await fetch(RESEND_ENDPOINT, {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(10000),
       body: JSON.stringify({
         from: "RP Digital <contatti@rpdigital.it>",
         to: [DESTINATION_EMAIL],
         reply_to: email,
-        subject: `Nuovo lead RP Digital - ${subjectService}`,
+        subject: `Nuovo lead RP Digital - ${service}`,
         html: `<div style="font-family:Arial,sans-serif;color:#111;max-width:680px;margin:auto"><h2 style="margin-bottom:8px">Nuovo contatto RP Digital</h2><p style="color:#555">È arrivata una nuova richiesta dal sito.</p><table style="width:100%;border-collapse:collapse">${htmlRows}</table><p style="margin-top:20px;color:#777;font-size:12px">Messaggio generato automaticamente da rpdigital.it.</p></div>`,
       }),
     });
-
     if (!resendResponse.ok) {
-      const details = await resendResponse.text();
-      console.error("Resend error:", details);
-      return NextResponse.json({ ok: false, error: "Invio email non riuscito" }, { status: 502 });
+      // Avoid recording customer data or provider response bodies in logs.
+      console.error("Resend delivery failed", resendResponse.status);
+      return response(502, "Email delivery failed");
     }
-
-    return NextResponse.json({ ok: true });
+    return Response.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
-    console.error("Contact API error:", error);
-    return NextResponse.json({ ok: false, error: "Errore durante l'invio" }, { status: 500 });
+    if (error instanceof RequestBodyError) return response(error.status, "Invalid request body");
+    console.error("Contact delivery failed");
+    return response(502, "Email delivery failed");
   }
 }

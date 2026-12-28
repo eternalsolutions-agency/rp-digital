@@ -2,6 +2,7 @@
 
 import { FormEvent, useRef, useState } from "react";
 import { Phone, Globe, Mail, MessageCircle, Send, CheckCircle2 } from "lucide-react";
+import ContactTrap from "./ContactTrap";
 import { useLanguage } from "./LanguageProvider";
 
 const copy = {
@@ -81,7 +82,7 @@ export default function Contact() {
   const t = copy[language];
   const formRef = useRef<HTMLDivElement>(null);
   const [sending, setSending] = useState(false);
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "success" | "error" | "limited">("idle");
 
   const scrollToForm = () => formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
 
@@ -104,9 +105,12 @@ export default function Contact() {
           service: data.get("service"),
           message: data.get("message"),
           source: "Modulo contatti - rpdigital.it",
+          trap: data.get("contact_reference"),
+          privacyAcknowledged: data.get("privacy_ack") === "on",
         }),
       });
 
+      if (response.status === 429) { setStatus("limited"); return; }
       if (!response.ok) throw new Error("Send failed");
       setStatus("success");
       form.reset();
@@ -122,14 +126,16 @@ export default function Contact() {
   <div className="contact-quick"><a href="https://wa.me/393775994493" className="button outline" target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden="true"/> WhatsApp</a><button type="button" className="button primary" onClick={scrollToForm}><Send size={18} aria-hidden="true"/> {t.request}</button></div>
   <div id="richiesta" ref={formRef} className="form-panel reveal"><h2>{t.request}</h2><p>{t.requestText}</p>
   <form onSubmit={submitForm} className="preview-form" aria-label={t.request}>
+    <ContactTrap/>
     <label htmlFor="rp-name"><span>{t.name}</span><input id="rp-name" name="name" autoComplete="name" placeholder={t.name} required maxLength={120}/></label>
     <label htmlFor="rp-email"><span>{t.email}</span><input id="rp-email" name="email" autoComplete="email" type="email" placeholder={t.email} required maxLength={180}/></label>
     <label htmlFor="rp-phone"><span>{t.telephone}</span><input id="rp-phone" name="phone" autoComplete="tel" type="tel" placeholder={t.telephone} required maxLength={80}/></label>
     <label htmlFor="rp-company"><span>{t.company}</span><input id="rp-company" name="company" autoComplete="organization" placeholder={t.company} maxLength={160}/></label>
     <label htmlFor="rp-service" className="wide"><span>{t.service}</span><select id="rp-service" name="service" required defaultValue=""><option value="" disabled>{t.choose}</option>{t.services.map(service=><option key={service} value={service}>{service}</option>)}</select></label>
     <label htmlFor="rp-message" className="wide"><span>{t.message}</span><textarea rows={5} id="rp-message" name="message" placeholder={t.message} required maxLength={4000}/></label>
-    <label className="check-label wide"><input type="checkbox" required/><span>{t.privacy} <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></span></label>
+    <label className="check-label wide"><input type="checkbox" name="privacy_ack" required/><span>{t.privacy} <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></span></label>
     {status==="success"&&<div role="status" className="wide rounded-lg bg-green-500/10 p-4 text-sm text-green-300"><CheckCircle2 size={18}/>{t.success}</div>}
+    {status==="limited"&&<div role="alert" className="wide rounded-lg bg-red-500/10 p-4 text-sm text-red-300">{language==="it"?"Troppe richieste ravvicinate. Attendi qualche minuto oppure contattami su WhatsApp.":language==="en"?"Too many requests. Please wait a few minutes or contact me on WhatsApp.":"Demasiadas solicitudes. Espera unos minutos o contáctame por WhatsApp."}</div>}
     {status==="error"&&<div role="alert" className="wide rounded-lg bg-red-500/10 p-4 text-sm text-red-300">{t.error}</div>}
     <button disabled={sending} className="button primary wide" type="submit"><Send size={18} aria-hidden="true"/> {sending?t.sending:t.submit}</button>
   </form></div></div></section>;
