@@ -1,5 +1,7 @@
 /* RP Digital home — luminosity, real CSS perspective and progressively enhanced motion.
    Imported by the home route; deliberately scoped to .home-page. */
+/* Clip decoration without turning the hero into a nested scroll container. */
+.home-page .multi-hero{overflow:clip}
 .home-page .multi-hero .hero-motion{
  transform:scale(1.02) translate3d(var(--hero-x,0px),calc(var(--hero-shift,0px) + var(--hero-y,0px)),0);
  animation:rp-ruby-drift 14s ease-in-out infinite alternate;
