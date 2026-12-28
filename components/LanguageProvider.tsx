@@ -19,7 +19,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const saved = localStorage.getItem("rp-language") as Language | null;
-    if (saved === "it" || saved === "en" || saved === "es") setLanguageState(saved);
+    if (saved === "it" || saved === "en" || saved === "es") { setLanguageState(saved); document.documentElement.lang = saved; }
   }, []);
 
   const setLanguage = (value: Language) => {

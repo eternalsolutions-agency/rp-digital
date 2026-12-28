@@ -1,10 +1,8 @@
 "use client";
 
 import { FormEvent, useRef, useState } from "react";
-import { motion } from "framer-motion";
 import { Phone, Globe, Mail, MessageCircle, Send, CheckCircle2 } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
-import PageAura from "./PageAura";
 
 const copy = {
   it: {
@@ -119,76 +117,20 @@ export default function Contact() {
     }
   }
 
-  const fieldClass = "w-full rounded-2xl border border-white/10 bg-white/[.04] px-5 py-4 text-white outline-none transition placeholder:text-zinc-600 focus:border-red-500/70 focus:bg-white/[.06]";
-
-  return (
-    <section id="contatti" className="relative overflow-hidden bg-black py-28">
-      <PageAura word="CONTACT" />
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
-        <motion.div initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mx-auto max-w-3xl text-center">
-          <span className="text-sm font-semibold uppercase tracking-[4px] text-red-500">{t.label}</span>
-          <h1 className="mt-5 text-5xl font-black tracking-[-.04em] text-white md:text-7xl">{t.title}</h1>
-          <p className="mt-6 text-lg leading-8 text-zinc-400">{t.intro}</p>
-        </motion.div>
-
-        <div className="mt-20 grid items-stretch gap-8 md:grid-cols-3">
-          <div className="wow-card equal-card glass-panel rounded-[32px] p-8 text-center transition hover:-translate-y-2">
-            <Phone className="premium-icon mx-auto mb-6 rounded-xl p-2 text-red-500" size={34} />
-            <h3 className="text-xl font-bold text-white">{t.phone}</h3>
-            <p className="mt-4 text-zinc-400">377 599 4493</p>
-          </div>
-          <div className="wow-card equal-card glass-panel rounded-[32px] p-8 text-center transition hover:-translate-y-2">
-            <Mail className="premium-icon mx-auto mb-6 rounded-xl p-2 text-red-500" size={34} />
-            <h3 className="text-xl font-bold text-white">{t.email}</h3>
-            <a href="mailto:info@rpdigital.it" className="mt-4 inline-block break-all text-zinc-400 transition hover:text-white">info@rpdigital.it</a>
-          </div>
-          <div className="wow-card equal-card glass-panel rounded-[32px] p-8 text-center transition hover:-translate-y-2">
-            <Globe className="premium-icon mx-auto mb-6 rounded-xl p-2 text-red-500" size={34} />
-            <h3 className="text-xl font-bold text-white">{t.operation}</h3>
-            <p className="mt-4 text-zinc-400">{t.remote}</p>
-          </div>
-        </div>
-
-        <div className="mt-12 flex flex-wrap justify-center gap-5">
-          <a href="https://wa.me/393775994493" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full bg-green-600 px-8 py-4 font-semibold text-white transition hover:scale-105">
-            <MessageCircle size={18} />WhatsApp
-          </a>
-          <button type="button" onClick={scrollToForm} className="flex items-center gap-2 rounded-full bg-red-600 px-8 py-4 font-semibold text-white shadow-[0_0_35px_rgba(239,32,41,.2)] transition hover:scale-105">
-            <Send size={18} />{t.request}
-          </button>
-        </div>
-
-        <motion.div ref={formRef} initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="glass-panel mx-auto mt-16 max-w-4xl rounded-[32px] p-6 md:p-10">
-          <div className="mb-8 text-center">
-            <h2 className="text-3xl font-black text-white md:text-4xl">{t.request}</h2>
-            <p className="mt-3 text-zinc-400">{t.requestText}</p>
-          </div>
-
-          <form onSubmit={submitForm} className="grid gap-5 md:grid-cols-2">
-            <input className={fieldClass} name="name" aria-label={t.name} autoComplete="name" placeholder={t.name} required maxLength={120} />
-            <input className={fieldClass} name="email" aria-label={t.email} autoComplete="email" type="email" placeholder={t.email} required maxLength={180} />
-            <input className={fieldClass} name="phone" aria-label={t.telephone} autoComplete="tel" type="tel" placeholder={t.telephone} required maxLength={80} />
-            <input className={fieldClass} name="company" aria-label={t.company} autoComplete="organization" placeholder={t.company} maxLength={160} />
-            <select className={`${fieldClass} md:col-span-2`} name="service" aria-label={t.service} required defaultValue="">
-              <option value="" disabled className="bg-zinc-950">{t.choose}</option>
-              {t.services.map((service) => <option key={service} value={service} className="bg-zinc-950">{service}</option>)}
-            </select>
-            <textarea className={`${fieldClass} min-h-36 resize-y md:col-span-2`} name="message" aria-label={t.message} placeholder={t.message} required maxLength={4000} />
-            <label className="flex items-start gap-3 text-sm leading-6 text-zinc-400 md:col-span-2">
-              <input type="checkbox" required className="mt-1 h-4 w-4 accent-red-600" />
-              <span>{t.privacy} <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="underline text-red-400">Privacy Policy</a></span>
-            </label>
-
-            {status === "success" && <div role="status" className="flex items-center gap-2 rounded-2xl border border-green-500/20 bg-green-500/10 p-4 text-sm text-green-300 md:col-span-2"><CheckCircle2 size={18} />{t.success}</div>}
-            {status === "error" && <div role="alert" className="rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-300 md:col-span-2">{t.error}</div>}
-
-            <button disabled={sending} type="submit" className="flex items-center justify-center gap-2 rounded-full bg-red-600 px-8 py-4 font-semibold text-white transition hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-60 md:col-span-2">
-              <Send size={18} />{sending ? t.sending : t.submit}
-            </button>
-          </form>
-        </motion.div>
-      </div>
-    </section>
-  );
+  return <section id="contatti" className="inner-page section"><div className="shell"><div className="page-heading reveal"><div className="eyebrow"><span className="line"/>{t.label}</div><h1>{t.title}</h1><p>{t.intro}</p></div>
+  <div className="contact-grid"><article className="studio-tile reveal"><span className="tile-icon"><Phone size={27} aria-hidden="true"/></span><h3>{t.phone}</h3><a href="tel:+393775994493">377 599 4493</a></article><article className="studio-tile reveal"><span className="tile-icon"><Mail size={27} aria-hidden="true"/></span><h3>{t.email}</h3><a href="mailto:info@rpdigital.it">info@rpdigital.it</a></article><article className="studio-tile reveal"><span className="tile-icon"><Globe size={27} aria-hidden="true"/></span><h3>{t.operation}</h3><p>{t.remote}</p></article></div>
+  <div className="contact-quick"><a href="https://wa.me/393775994493" className="button outline" target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden="true"/> WhatsApp</a><button type="button" className="button primary" onClick={scrollToForm}><Send size={18} aria-hidden="true"/> {t.request}</button></div>
+  <div id="richiesta" ref={formRef} className="form-panel reveal"><h2>{t.request}</h2><p>{t.requestText}</p>
+  <form onSubmit={submitForm} className="preview-form" aria-label={t.request}>
+    <label htmlFor="rp-name"><span>{t.name}</span><input id="rp-name" name="name" autoComplete="name" placeholder={t.name} required maxLength={120}/></label>
+    <label htmlFor="rp-email"><span>{t.email}</span><input id="rp-email" name="email" autoComplete="email" type="email" placeholder={t.email} required maxLength={180}/></label>
+    <label htmlFor="rp-phone"><span>{t.telephone}</span><input id="rp-phone" name="phone" autoComplete="tel" type="tel" placeholder={t.telephone} required maxLength={80}/></label>
+    <label htmlFor="rp-company"><span>{t.company}</span><input id="rp-company" name="company" autoComplete="organization" placeholder={t.company} maxLength={160}/></label>
+    <label htmlFor="rp-service" className="wide"><span>{t.service}</span><select id="rp-service" name="service" required defaultValue=""><option value="" disabled>{t.choose}</option>{t.services.map(service=><option key={service} value={service}>{service}</option>)}</select></label>
+    <label htmlFor="rp-message" className="wide"><span>{t.message}</span><textarea rows={5} id="rp-message" name="message" placeholder={t.message} required maxLength={4000}/></label>
+    <label className="check-label wide"><input type="checkbox" required/><span>{t.privacy} <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></span></label>
+    {status==="success"&&<div role="status" className="wide rounded-lg bg-green-500/10 p-4 text-sm text-green-300"><CheckCircle2 size={18}/>{t.success}</div>}
+    {status==="error"&&<div role="alert" className="wide rounded-lg bg-red-500/10 p-4 text-sm text-red-300">{t.error}</div>}
+    <button disabled={sending} className="button primary wide" type="submit"><Send size={18} aria-hidden="true"/> {sending?t.sending:t.submit}</button>
+  </form></div></div></section>;
 }
-
