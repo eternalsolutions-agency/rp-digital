@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Portfolio | Siti Web e Progetti Digitali", description: "Scopri siti web, e-commerce e applicazioni realizzati da RP Digital, con attenzione a design, prestazioni ed esperienza utente.", alternates: { canonical: "/portfolio" }, openGraph: { images: [{ url: "/images/logo.png", alt: "RP Digital" }], type: "website", siteName: "RP Digital", locale: "it_IT", title: "Portfolio | Siti Web e Progetti Digitali", description: "Scopri siti web, e-commerce e applicazioni realizzati da RP Digital, con attenzione a design, prestazioni ed esperienza utente.", url: "https://rpdigital.it/portfolio" } };
+import { pageMetadata } from "@/lib/seo";
+export const metadata: Metadata = pageMetadata("Portfolio – RP Digital World", "Visita il centro commerciale virtuale di RP Digital ed esplora siti web, e-commerce e applicazioni realizzati per aziende e professionisti.", "/portfolio");
+import SeoBreadcrumb from "@/components/SeoBreadcrumb";
 import Header from "@/components/Header";
 import Portfolio from "@/components/Portfolio";
 import Footer from "@/components/Footer";
-export default function PortfolioPage(){return <><Header/><main><Portfolio/></main><Footer/></>}
+export default function PortfolioPage(){return <><SeoBreadcrumb name="Portfolio" path="/portfolio"/><Header/><main id="main-content" tabIndex={-1}><Portfolio/></main><Footer/></>}

@@ -9,8 +9,9 @@ import "./home-motion.css";
 export default function Home() {
   return (
     <>
+      <link rel="preload" as="image" href="/images/restyling/hero.webp" fetchPriority="high"/>
       <Header />
-      <main className="home-page">
+      <main id="main-content" tabIndex={-1} className="home-page">
         <Hero />
         <Process />
         <PortfolioShowcase />

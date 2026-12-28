@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-export const metadata: Metadata = {
-  title: "Informativa privacy",
-  description: "Informativa sul trattamento dei dati personali dei visitatori di RP Digital.",
-  alternates: { canonical: "/privacy-policy" },
-};
+export const metadata: Metadata = pageMetadata("Informativa privacy", "Informativa sul trattamento dei dati personali dei visitatori di RP Digital.", "/privacy-policy");
 
 export default function PrivacyPolicy() {
   return (
-    <><Header/><main className="legal-page mx-auto max-w-4xl px-6 pb-24 pt-20 text-zinc-300">
+    <><Header/><main id="main-content" tabIndex={-1} className="legal-page mx-auto max-w-4xl px-6 pb-24 pt-20 text-zinc-300">
       <h1 className="mb-8 text-4xl font-black text-white md:text-5xl">Informativa privacy</h1>
       <p className="mb-8 text-sm">Ultimo aggiornamento: 28 dicembre 2026.</p>
       <div className="space-y-7 leading-7">

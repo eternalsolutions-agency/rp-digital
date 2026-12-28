@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-export const metadata: Metadata = {
-  title: "Cookie Policy",
-  description: "Informazioni su cookie, memoria locale e servizi esterni di RP Digital.",
-  alternates: { canonical: "/cookie-policy" },
-};
+export const metadata: Metadata = pageMetadata("Cookie Policy", "Informazioni su cookie, memoria locale e servizi esterni di RP Digital.", "/cookie-policy");
 
 export default function CookiePolicy() {
   return (
-    <><Header/><main className="legal-page mx-auto max-w-4xl px-6 pb-24 pt-20 text-zinc-300">
+    <><Header/><main id="main-content" tabIndex={-1} className="legal-page mx-auto max-w-4xl px-6 pb-24 pt-20 text-zinc-300">
       <h1 className="mb-8 text-4xl font-black text-white md:text-5xl">Cookie Policy</h1>
       <p className="mb-8 text-sm">Ultimo aggiornamento: 22 dicembre 2026.</p>
       <div className="space-y-7 leading-7">
