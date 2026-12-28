@@ -3,13 +3,13 @@
 /* Clip decoration without turning the hero into a nested scroll container. */
 .home-page .multi-hero{overflow:clip}
 .home-page .multi-hero .hero-motion{
- transform:scale(1.02) translate3d(var(--hero-x,0px),calc(var(--hero-shift,0px) + var(--hero-y,0px)),0);
- animation:rp-ruby-drift 14s ease-in-out infinite alternate;
+ /* Fixed photograph: no mouse movement, zoom, drift or scroll parallax. */
+ transform:scale(1.02);
+ animation:none;
+ transition:none;
+ will-change:auto;
 }
-@keyframes rp-ruby-drift{
- from{transform:scale(1.02) translate3d(var(--hero-x,0px),calc(var(--hero-shift,0px) + var(--hero-y,0px)),0)}
- to{transform:scale(1.065) translate3d(var(--hero-x,0px),calc(var(--hero-shift,0px) + var(--hero-y,0px)),0)}
-}
+.home-page .multi-hero .hero-light{animation:none;opacity:.7}
 .home-page .hero-light-trails{
  position:absolute;display:block;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
  mask-image:linear-gradient(90deg,transparent 22%,#0002 37%,#000b 53%,#000 69%);

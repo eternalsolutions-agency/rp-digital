@@ -32,7 +32,6 @@ export default function HeroEffects({pauseLabel,playLabel}:{pauseLabel:string;pl
   if(!hero||!home)return;
   const ctx=el.getContext("2d",{alpha:true}); if(!ctx)return;
   const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
-  const finePointer=window.matchMedia("(hover: hover) and (pointer: fine)");
   let width=0,height=0,routes:Route[]=[],frame=0,last=0,elapsed=0,visible=true;
   const motionState=()=>stopped.current||preference.matches;
   function paint(time:number){
@@ -95,20 +94,12 @@ export default function HeroEffects({pauseLabel,playLabel}:{pauseLabel:string;pl
    else paint(elapsed);
   }
   function pauseChange(){sync()}
-  function onPointer(e:PointerEvent){
-   if(!hero||!finePointer.matches||motionState())return;
-   const rect=hero.getBoundingClientRect();
-   hero.style.setProperty("--hero-x",((e.clientX-rect.left)/rect.width-.5)*-17+"px");
-   hero.style.setProperty("--hero-y",((e.clientY-rect.top)/rect.height-.5)*-10+"px");
-  }
-  function resetPointer(){hero?.style.setProperty("--hero-x","0px");hero?.style.setProperty("--hero-y","0px")}
   const resize=new ResizeObserver(size);resize.observe(el);
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.01});observer.observe(hero);
   document.addEventListener("visibilitychange",sync);preference.addEventListener("change",sync);
   home.addEventListener("rp-motion-change",pauseChange);
-  hero.addEventListener("pointermove",onPointer,{passive:true});hero.addEventListener("pointerleave",resetPointer);
   size();sync();
-  return()=>{cancelAnimationFrame(frame);resize.disconnect();observer.disconnect();document.removeEventListener("visibilitychange",sync);preference.removeEventListener("change",sync);home.removeEventListener("rp-motion-change",pauseChange);hero.removeEventListener("pointermove",onPointer);hero.removeEventListener("pointerleave",resetPointer);delete home.dataset.motion};
+  return()=>{cancelAnimationFrame(frame);resize.disconnect();observer.disconnect();document.removeEventListener("visibilitychange",sync);preference.removeEventListener("change",sync);home.removeEventListener("rp-motion-change",pauseChange);delete home.dataset.motion};
  },[]);
  function toggle(){
   const next=!stopped.current;stopped.current=next;setPaused(next);
