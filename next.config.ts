@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Required by Next.js for the shared custom 404 with multiple root layouts.
+  experimental: { globalNotFound: true },
   async redirects() {
     return [
       {source:"/privacy",destination:"/privacy-policy",permanent:true},
