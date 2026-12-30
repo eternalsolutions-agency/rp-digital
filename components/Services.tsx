@@ -1,7 +1,7 @@
 "use client";
 import {Globe,Smartphone,Bot,Search,Megaphone,MonitorSmartphone} from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import {useLanguage} from "./LanguageProvider";
 const copy={
 it:{label:"Servizi",title:"Soluzioni digitali per far crescere il tuo business.",intro:"Ogni progetto nasce con un obiettivo preciso: creare strumenti digitali efficaci, moderni e orientati ai risultati.",items:[["Siti Web","Siti vetrina, e-commerce e landing page moderne, veloci e ottimizzate per convertire visitatori in clienti."],["Social Media","Strategie, contenuti e gestione professionale di Facebook, Instagram, LinkedIn e TikTok."],["AI & Automazioni","Chatbot intelligenti, workflow automatici e integrazioni per farti risparmiare tempo ogni giorno."],["App","Applicazioni mobile e web app per aziende, professionisti e attività locali."],["SEO","Ottimizzazione tecnica e strategica per aumentare la visibilità su Google."],["Advertising","Campagne Meta e Google Ads progettate per generare contatti e vendite."]]},

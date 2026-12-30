@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import HeroEffects from "./HeroEffects";
 import {useLanguage} from "./LanguageProvider";
 const copy = {

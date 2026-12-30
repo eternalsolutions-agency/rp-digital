@@ -162,3 +162,7 @@
 
 .rp-design .view-tabs a {color:inherit;text-decoration:none;}
 .rp-design .skip-link:focus{position:fixed;outline:2px solid white;outline-offset:3px;}
+
+.rp-design .site-nav nav .language-choice{font-size:.68rem;text-decoration:none;line-height:1.4}
+.rp-design .site-nav nav .language-choice[aria-current="true"]{background:#e22136;color:#fff}
+.rp-design .app-modal .preview-help{font-size:.82rem;line-height:1.55;margin-top:12px;color:#b0aeb3}

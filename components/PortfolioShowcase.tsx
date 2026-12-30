@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import {useLanguage} from "./LanguageProvider";
 import {portfolio} from "@/data/portfolio";
 const copy={

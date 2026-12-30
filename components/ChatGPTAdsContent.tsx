@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ADS_OFFER_END, isAdsOfferActive } from "@/lib/ads-offer";
-import Link from "next/link";
+import Link from "@/components/LocaleLink";
 import {Target,TrendingUp,ShieldCheck} from "lucide-react";
 import {useLanguage} from "@/components/LanguageProvider";
 const copy={

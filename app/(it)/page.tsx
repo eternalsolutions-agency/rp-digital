@@ -4,7 +4,7 @@ import Process from "@/components/Process";
 import PortfolioShowcase from "@/components/PortfolioShowcase";
 import Footer from "@/components/Footer";
 import HomeEffects from "@/components/HomeEffects";
-import "./home-motion.css";
+import "../home-motion.css";
 
 export default function Home() {
   return (
