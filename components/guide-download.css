@@ -35,3 +35,7 @@
 @media(max-width:760px){.guide-promo,.guide-landing-grid{grid-template-columns:1fr}.guide-promo{gap:24px;padding:26px 22px}.guide-promo-section{padding:28px 0 50px}.guide-promo .guide-book{width:min(100%,190px)}.guide-promo-copy h2{font-size:clamp(2rem,8vw,3rem)}.guide-promo-actions{align-items:flex-start;flex-direction:column}.guide-promo-actions .button{width:100%}.guide-landing-grid{gap:24px}.guide-preview{grid-template-columns:minmax(115px,.8fr) minmax(0,1.2fr);gap:6px;margin-top:8px}.guide-book-stage{padding:10px 15px}.guide-meta{font-size:.75rem;margin-bottom:12px}.guide-topics{gap:12px}.guide-topics li{font-size:.83rem;gap:6px}.guide-topics li>span{width:20px;height:20px}.guide-form-panel{padding:23px}.guide-form{grid-template-columns:1fr}.guide-form .wide{grid-column:1/-1}}
 @media(max-width:375px){.guide-preview{grid-template-columns:1fr}.guide-promo-actions .button{font-size:.85rem}.guide-form .button{font-size:.88rem}}
 @media(prefers-reduced-motion:reduce){.guide-book{transform:none}}
+
+/* The download form remains unobstructed; RIA stays available via its launcher. */
+body:has(.guide-landing) .ria-launcher-hint{display:none}
+body:has(.guide-landing) .ria-launcher-button{width:56px;height:56px}
