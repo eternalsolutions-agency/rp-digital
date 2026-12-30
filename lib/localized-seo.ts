@@ -3,9 +3,9 @@ import {SITE_URL,SITE_NAME,homeMetadata} from "./seo";
 import {routeMap,alternatesFor, type Language,type PageKey} from "./i18n";
 
 export const pageNames:Record<Language,Record<PageKey,string>>={
- it:{home:'Home',about:'Chi sono',services:'Servizi',portfolio:'Portfolio',clients:'Portfolio clienti',partners:'Partner',contact:'Contatti',ads:'ChatGPT Ads'},
- en:{home:'Home',about:'About',services:'Services',portfolio:'Portfolio',clients:'Client portfolio',partners:'Partners',contact:'Contact',ads:'ChatGPT Ads'},
- es:{home:'Inicio',about:'Sobre mí',services:'Servicios',portfolio:'Portfolio',clients:'Portfolio de clientes',partners:'Socios',contact:'Contacto',ads:'ChatGPT Ads'},
+ it:{home:'Home',about:'Chi sono',services:'Servizi',portfolio:'Portfolio',clients:'Portfolio clienti',partners:'Partner',contact:'Contatti',ads:'ChatGPT Ads',guide:'Guida Reel gratuita'},
+ en:{home:'Home',about:'About',services:'Services',portfolio:'Portfolio',clients:'Client portfolio',partners:'Partners',contact:'Contact',ads:'ChatGPT Ads',guide:'Free Reels guide'},
+ es:{home:'Inicio',about:'Sobre mí',services:'Servicios',portfolio:'Portfolio',clients:'Portfolio de clientes',partners:'Socios',contact:'Contacto',ads:'ChatGPT Ads',guide:'Guía gratuita de Reels'},
 };
 const copy:Record<Exclude<Language,'it'>,Record<PageKey,[string,string]>>={
  en:{
@@ -16,6 +16,7 @@ const copy:Record<Exclude<Language,'it'>,Record<PageKey,[string,string]>>={
   clients:['Client portfolio – Websites and applications','Discover websites, e-commerce stores and mobile applications created by RP Digital, with project descriptions, technologies and client links.'],
   partners:['Partners and collaborations','Discover RP Digital’s professional collaborations with AppStream and Progetto Libri Liberi.'],
   contact:['Contact – Request a consultation','Contact Riccardo Pellegrino at RP Digital about your website, app or digital project, or book a consultation.'],
+  guide:['Free guide: Create effective Reels for your business','Download the free 11-page guide (in Italian) by RP Digital. Learn to plan, film, edit and publish effective Reels with your smartphone.'],
   ads:['ChatGPT Ads – Advertising on ChatGPT for businesses','Explore RP Digital’s independent ChatGPT Ads consulting and campaign management for businesses.'],
  },
  es:{
@@ -26,6 +27,7 @@ const copy:Record<Exclude<Language,'it'>,Record<PageKey,[string,string]>>={
   clients:['Portfolio de clientes – Sitios web y aplicaciones','Descubre los sitios web, tiendas online y aplicaciones de RP Digital, con descripciones, tecnologías y enlaces a los proyectos.'],
   partners:['Socios y colaboraciones','Descubre las colaboraciones profesionales de RP Digital con AppStream y Progetto Libri Liberi.'],
   contact:['Contacto – Solicita una consulta','Contacta con Riccardo Pellegrino de RP Digital para hablar de tu sitio web, aplicación o proyecto digital, o reserva una consulta.'],
+  guide:['Guía gratuita: crea Reels eficaces para tu negocio','Descarga la guía gratuita de 11 páginas (en italiano) de RP Digital. Aprende a planificar, grabar, editar y publicar Reels con tu teléfono.'],
   ads:['ChatGPT Ads – Publicidad en ChatGPT para empresas','Descubre la consultoría y gestión independiente de campañas ChatGPT Ads de RP Digital para empresas.'],
  },
 };
