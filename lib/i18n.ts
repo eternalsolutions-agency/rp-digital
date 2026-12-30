@@ -9,6 +9,7 @@ export const routeMap = {
  partners: {it:'/partner',en:'/en/partners',es:'/es/socios'},
  contact: {it:'/contatti',en:'/en/contact',es:'/es/contacto'},
  ads: {it:'/chatgpt-ads',en:'/en/chatgpt-ads',es:'/es/chatgpt-ads'},
+ guide: {it:'/guida-reel',en:'/en/reels-guide',es:'/es/guia-reels'},
 } as const;
 export type PageKey = keyof typeof routeMap;
 export const pageKeys = Object.keys(routeMap) as PageKey[];

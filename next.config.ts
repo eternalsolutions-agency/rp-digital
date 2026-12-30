@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  outputFileTracingIncludes: { "/api/guide-download": ["./assets/guides/reels-guide.enc"] },
   // Required by Next.js for the shared custom 404 with multiple root layouts.
   experimental: { globalNotFound: true },
   async redirects() {
