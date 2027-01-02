@@ -12,7 +12,6 @@ import Portfolio from "@/components/Portfolio";
 import PartnerPage from "@/components/PartnerPage";
 import Contact from "@/components/Contact";
 import ChatGPTAdsContent from "@/components/ChatGPTAdsContent";
-import { isAdsOfferActive } from "@/lib/ads-offer";
 import { jsonLd,SITE_URL,PERSON_ID,BUSINESS_ID,WEBSITE_ID } from "@/lib/seo";
 import { routeMap,type Language,type PageKey } from "@/lib/i18n";
 import { pageNames } from "@/lib/localized-seo";
@@ -23,7 +22,7 @@ export default function LocalizedPage({language,page}:{language:Exclude<Language
  const items=[{name:names.home,path:routeMap.home[language]},...(page==='clients'?[{name:names.portfolio,path:routeMap.portfolio[language]}]:[]),...(page==='home'?[]:[{name:names[page],path}])];
  const crumbs=page==='home'?null:<script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:items.map((i,n)=>({'@type':'ListItem',position:n+1,name:i.name,item:SITE_URL+i.path}))})}}/>;
  if(page==='partners')return <>{crumbs}<PartnerPage/></>;
- if(page==='ads')return <>{crumbs}<Header/><ChatGPTAdsContent initialOfferActive={isAdsOfferActive()}/><Footer/></>;
+ if(page==='ads')return <>{crumbs}<Header/><ChatGPTAdsContent/><Footer/></>;
  if(page==='guide')return <>{crumbs}<Header/><main id="main-content" tabIndex={-1}><GuideLanding/></main><Footer/></>;
  if(page==='home')return <><link rel="preload" as="image" href="/images/restyling/hero.webp" fetchPriority="high"/><Header/><main id="main-content" tabIndex={-1} className="home-page"><Hero/><Process/><GuidePromo/><PortfolioShowcase/><HomeEffects/></main><Footer/></>;
  const profile={'@context':'https://schema.org','@graph':[{'@type':'ProfilePage','@id':SITE_URL+path+'#profile',url:SITE_URL+path,inLanguage:language,mainEntity:{'@id':PERSON_ID},isPartOf:{'@id':WEBSITE_ID}},{'@type':'Book','@id':SITE_URL+'/chi-sono#coesistere',name:'COESISTERE — Usare l’AI non significa saper usare l’AI.',image:SITE_URL+'/images/coesistere.jpg',isbn:'9798166086389',url:'https://www.amazon.it/dp/B0HQ2PX2FJ',inLanguage:'it',author:{'@id':PERSON_ID}}]};
